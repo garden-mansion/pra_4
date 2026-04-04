@@ -1,12 +1,18 @@
-import type { FC } from 'react';
+import { useState, type FC } from 'react';
 import { ChartPage } from './pages/chart-page';
-import { albums } from './app/data';
+import { albums as allAlbums } from './app/data';
+import { AlbumsContext } from './features/albums';
+import type { Album } from './entities/album';
 
 const App: FC = () => {
+  const [albums, setAlbums] = useState<Album[]>(allAlbums);
+
   return (
-    <div className="app">
-      <ChartPage albums={albums} />
-    </div>
+    <AlbumsContext.Provider value={{ albums, setAlbums, allAlbums }}>
+      <div className="app">
+        <ChartPage />
+      </div>
+    </AlbumsContext.Provider>
   );
 };
 

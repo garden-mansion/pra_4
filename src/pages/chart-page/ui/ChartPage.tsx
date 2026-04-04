@@ -1,16 +1,15 @@
-import type { Album } from '@/entities/album';
 import { Pagination } from '@/widgets/pagination';
 import { Table } from '@/widgets/table';
 import { useState, type FC } from 'react';
 import { useAlbumsSlice } from '../lib/useAlbumsSlice';
+import { FiltersWrapper } from '@/widgets/filters-wrapper';
+import { useAlbums } from '@/features/albums';
 
-interface ChartPageProps {
-  albums: Album[];
-}
-
-export const ChartPage: FC<ChartPageProps> = ({ albums }) => {
+export const ChartPage: FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const elementsPerPage = 10;
+
+  const { albums } = useAlbums();
 
   const currentAlbumsSlice = useAlbumsSlice({
     albums,
@@ -21,6 +20,8 @@ export const ChartPage: FC<ChartPageProps> = ({ albums }) => {
   return (
     <div>
       <h3>Чарт</h3>
+
+      <FiltersWrapper />
 
       <Pagination
         totalElements={albums.length}
