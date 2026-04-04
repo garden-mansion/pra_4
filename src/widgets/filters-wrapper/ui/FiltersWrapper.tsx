@@ -1,34 +1,14 @@
-import { useState, type FC, type SubmitEventHandler } from 'react';
+import { useState, type FC } from 'react';
 import styles from './styles.module.scss';
 import { TextFilter } from './TextFilter';
 import { RangeFilter } from './RangeFilter';
-import { useResetHandler } from '../handlers/useResetHandler';
-import { useFilterHandler } from '../handlers/useFilterHandler';
+import { useSubmitHandler } from '../handlers/useSubmitHandler';
 
 export const FiltersWrapper: FC = () => {
-  const handleReset = useResetHandler();
-  const handleFilter = useFilterHandler();
-
   const [isResetEnabled, setIsResetEnabled] = useState<boolean>(false);
   const turnOffResetEnabling = () => setIsResetEnabled(false);
 
-  const handleSubmit: SubmitEventHandler<HTMLFormElement> = (event) => {
-    event.preventDefault();
-
-    const submitter = event.nativeEvent.submitter as HTMLButtonElement;
-    const { name } = submitter;
-
-    switch (name) {
-      case 'filter': {
-        handleFilter(event);
-        break;
-      }
-      case 'reset':
-        handleReset();
-        setIsResetEnabled(true);
-        break;
-    }
-  };
+  const handleSubmit = useSubmitHandler(setIsResetEnabled);
 
   return (
     <form className={styles['filters-wrapper']} onSubmit={handleSubmit}>
