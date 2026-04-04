@@ -20,12 +20,14 @@ export const useAlbums = () => {
     throw new Error('useAlbums must be used within a AlbumsProvider');
   }
 
+  const { setAlbums, allAlbums } = context;
+
   const resetAlbums = () => {
-    context.setAlbums(context.allAlbums);
+    setAlbums(context.allAlbums);
   };
 
   const getAllAlbumsCopy = () => {
-    return [...context.allAlbums];
+    return [...allAlbums];
   };
 
   return { ...context, resetAlbums, getAllAlbumsCopy };

@@ -6,7 +6,7 @@ export const mapNumberToPageItem =
     <span
       className={
         currentPage === page
-          ? `${styles['pagination__item--active']} ${styles.pagination__item}`
+          ? `${styles.pagination__item_active} ${styles.pagination__item}`
           : styles.pagination__item
       }
       key={page}

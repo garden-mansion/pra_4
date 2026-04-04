@@ -1,54 +1,13 @@
-import type { FC, MouseEventHandler, SubmitEventHandler } from 'react';
+import type { FC } from 'react';
 import styles from './styles.module.scss';
 import { TextFilter } from './TextFilter';
 import { RangeFilter } from './RangeFilter';
-import { useAlbums } from '@/features/albums';
-import type { Album } from '@/entities/album';
+import { useResetHandler } from '../handlers/useResetHandler';
+import { useSubmitHandler } from '../handlers/useSubmitHandler';
 
 export const FiltersWrapper: FC = () => {
-  const { setAlbums, resetAlbums, getAllAlbumsCopy } = useAlbums();
-
-  const handleReset: MouseEventHandler<HTMLButtonElement> = (event) => {
-    event.stopPropagation();
-
-    resetAlbums();
-  };
-
-  const handleSubmit: SubmitEventHandler<HTMLFormElement> = (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-
-    let filteredAlbums: Album[] = getAllAlbumsCopy();
-
-    for (const [key, value] of formData.entries()) {
-      if (!key.endsWith('from') && !key.endsWith('to')) {
-        filteredAlbums = filteredAlbums.filter((album) =>
-          album[key as keyof Album].toString().includes(value.toString()),
-        );
-
-        continue;
-      }
-
-      if (key.endsWith('from') && value !== '') {
-        filteredAlbums = filteredAlbums.filter((album) => {
-          const albumKey = key.slice(0, key.indexOf('-from'));
-          return (album[albumKey as keyof Album] as number) >= +value;
-        });
-
-        continue;
-      }
-
-      if (key.endsWith('to') && value !== '') {
-        filteredAlbums = filteredAlbums.filter((album) => {
-          const albumKey = key.slice(0, key.indexOf('-to'));
-          return (album[albumKey as keyof Album] as number) <= +value;
-        });
-      }
-    }
-
-    setAlbums(filteredAlbums);
-  };
+  const handleReset = useResetHandler();
+  const handleSubmit = useSubmitHandler();
 
   return (
     <form className={styles['filters-wrapper']} onSubmit={handleSubmit}>
