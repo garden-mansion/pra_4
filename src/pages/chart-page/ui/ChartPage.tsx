@@ -4,6 +4,7 @@ import { useState, type FC } from 'react';
 import { useAlbumsSlice } from '../lib/useAlbumsSlice';
 import { FiltersWrapper } from '@/widgets/filters-wrapper';
 import { useAlbums } from '@/features/albums';
+import { SortersWrapper } from '@/widgets/sorters-wrapper';
 
 export const ChartPage: FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -22,6 +23,8 @@ export const ChartPage: FC = () => {
       <h3>Чарт</h3>
 
       <FiltersWrapper />
+
+      <SortersWrapper />
 
       <Pagination
         totalElements={albums.length}

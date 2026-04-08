@@ -310,7 +310,7 @@ export const albums: Album[] = [
     artist: 'Voskresenskii',
     genre: 'хип-хоп',
     country: 'Россия',
-    yandexMusicStreams: 486839,
+    yandexMusicStreams: 489973,
     soundCloudStreams: 125536,
   },
   {

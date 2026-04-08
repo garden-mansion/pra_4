@@ -11,7 +11,7 @@ export const FiltersWrapper: FC = () => {
   const handleSubmit = useSubmitHandler(setIsResetEnabled);
 
   return (
-    <form className={styles['filters-wrapper']} onSubmit={handleSubmit}>
+    <form className={styles.filtersWrapper} onSubmit={handleSubmit}>
       <TextFilter
         isResetEnabled={isResetEnabled}
         turnOffResetEnabling={turnOffResetEnabling}
