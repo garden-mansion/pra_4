@@ -1,6 +1,7 @@
 import { useAlbums } from '@/features/albums';
 import type { Dispatch, SetStateAction } from 'react';
 import type { SortingLevel } from '../model/sortingLevel';
+import { getDefaultSortingLevel } from './getDefaultSortingLevel';
 
 interface UseHandleResetParams {
   setSortingLevel1: Dispatch<SetStateAction<SortingLevel>>;
@@ -16,19 +17,8 @@ export const useHandleReset = ({
   const { resetAlbums } = useAlbums();
 
   const handleReset = () => {
-    setSortingLevel1({
-      sortingKeys: ['yandexMusicStreams', 'soundCloudStreams', null],
-      currentValue: null,
-      level: 1,
-      sortingDirection: 'asc',
-    });
-    setSortingLevel2({
-      sortingKeys: ['yandexMusicStreams', 'soundCloudStreams', null],
-      currentValue: null,
-      level: 2,
-      sortingDirection: 'asc',
-      disabled: true,
-    });
+    setSortingLevel1(getDefaultSortingLevel({ level: 1 }));
+    setSortingLevel2(getDefaultSortingLevel({ level: 2, disabled: true }));
 
     setIsResetEnabled(true);
     resetAlbums();

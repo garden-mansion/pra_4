@@ -90,6 +90,14 @@ export const albums: Album[] = [
     soundCloudStreams: 44076,
   },
   {
+    album: 'Angel May Cry',
+    artist: 'Kbi Angel',
+    genre: 'viperr',
+    country: 'США',
+    yandexMusicStreams: 128695,
+    soundCloudStreams: 44076,
+  },
+  {
     album: 'damage',
     artist: 'Kai Angel',
     genre: 'viperr',

@@ -25,10 +25,29 @@ export const getHandleSubmit = ({
       const albumsCopy = prevAlbums.map(getAlbumCopy);
 
       albumsCopy.sort((albumA, albumB) => {
-        let diff1 =
-          sortingLevel1.currentValue === 'yandexMusicStreams'
-            ? albumA.yandexMusicStreams - albumB.yandexMusicStreams
-            : albumA.soundCloudStreams - albumB.soundCloudStreams;
+        let diff1: number;
+
+        // если сортировать нужно по числовым значениям (прослушивания на Яндексе или Soundcloud'е)
+        if (
+          sortingLevel1.currentValue === 'yandexMusicStreams' ||
+          sortingLevel1.currentValue === 'soundCloudStreams'
+        ) {
+          diff1 =
+            sortingLevel1.currentValue === 'yandexMusicStreams'
+              ? albumA.yandexMusicStreams - albumB.yandexMusicStreams
+              : albumA.soundCloudStreams - albumB.soundCloudStreams;
+        } else if (
+          albumA[sortingLevel1.currentValue!] ===
+          albumB[sortingLevel1.currentValue!]
+        ) {
+          diff1 = 0;
+        } else {
+          diff1 =
+            albumA[sortingLevel1.currentValue!] <
+            albumB[sortingLevel1.currentValue!]
+              ? -1
+              : 1;
+        }
 
         if (sortingLevel1.sortingDirection === 'desc') {
           diff1 = -diff1;
@@ -38,10 +57,24 @@ export const getHandleSubmit = ({
           return diff1;
         }
 
-        let diff2 =
-          sortingLevel2.currentValue === 'yandexMusicStreams'
-            ? albumA.yandexMusicStreams - albumB.yandexMusicStreams
-            : albumA.soundCloudStreams - albumB.soundCloudStreams;
+        // аналогичные проверки для второго уровня сортировки
+        let diff2: number;
+
+        if (
+          sortingLevel2.currentValue === 'yandexMusicStreams' ||
+          sortingLevel2.currentValue === 'soundCloudStreams'
+        ) {
+          diff2 =
+            sortingLevel2.currentValue === 'yandexMusicStreams'
+              ? albumA.yandexMusicStreams - albumB.yandexMusicStreams
+              : albumA.soundCloudStreams - albumB.soundCloudStreams;
+        } else {
+          diff2 =
+            albumA[sortingLevel2.currentValue] <
+            albumB[sortingLevel2.currentValue]
+              ? -1
+              : 1;
+        }
 
         if (sortingLevel2.sortingDirection === 'desc') {
           diff2 = -diff2;

@@ -5,6 +5,7 @@ import { Sorter } from './Sorter';
 import { useAlbums } from '@/features/albums';
 import { getHandleSubmit } from '../lib/handleSubmit';
 import { useHandleReset } from '../lib/useHandleReset';
+import { getDefaultSortingLevel } from '../lib/getDefaultSortingLevel';
 
 interface SortersWrapperProps {
   setIsResetEnabled: Dispatch<SetStateAction<boolean>>;
@@ -13,20 +14,12 @@ interface SortersWrapperProps {
 export const SortersWrapper: FC<SortersWrapperProps> = ({
   setIsResetEnabled,
 }) => {
-  const [sortingLevel1, setSortingLevel1] = useState<SortingLevel>({
-    sortingKeys: ['yandexMusicStreams', 'soundCloudStreams', null],
-    currentValue: null,
-    level: 1,
-    sortingDirection: 'asc',
-  });
-
-  const [sortingLevel2, setSortingLevel2] = useState<SortingLevel>({
-    sortingKeys: ['yandexMusicStreams', 'soundCloudStreams', null],
-    currentValue: null,
-    level: 2,
-    sortingDirection: 'asc',
-    disabled: true,
-  });
+  const [sortingLevel1, setSortingLevel1] = useState<SortingLevel>(
+    getDefaultSortingLevel({ level: 1 }),
+  );
+  const [sortingLevel2, setSortingLevel2] = useState<SortingLevel>(
+    getDefaultSortingLevel({ level: 2, disabled: true }),
+  );
 
   const { setAlbums } = useAlbums();
 
