@@ -1,11 +1,18 @@
-import { useState, type FC } from 'react';
+import { useState, type Dispatch, type FC, type SetStateAction } from 'react';
 import styles from './styles.module.scss';
 import { type SortingLevel } from '../model/sortingLevel';
 import { Sorter } from './Sorter';
 import { useAlbums } from '@/features/albums';
 import { getHandleSubmit } from '../lib/handleSubmit';
+import { useHandleReset } from '../lib/useHandleReset';
 
-export const SortersWrapper: FC = () => {
+interface SortersWrapperProps {
+  setIsResetEnabled: Dispatch<SetStateAction<boolean>>;
+}
+
+export const SortersWrapper: FC<SortersWrapperProps> = ({
+  setIsResetEnabled,
+}) => {
   const [sortingLevel1, setSortingLevel1] = useState<SortingLevel>({
     sortingKeys: ['yandexMusicStreams', 'soundCloudStreams', null],
     currentValue: null,
@@ -29,12 +36,19 @@ export const SortersWrapper: FC = () => {
     setAlbums,
   });
 
+  const { handleReset } = useHandleReset({
+    setSortingLevel1,
+    setSortingLevel2,
+    setIsResetEnabled,
+  });
+
   return (
     <form className={styles.sortersWrapper} onSubmit={handleSubmit}>
       <Sorter
         sortingLevel={sortingLevel1}
         setSortingLevel={setSortingLevel1}
         dependantSorterSetter={setSortingLevel2}
+        excludedSortingKeys={[sortingLevel2.currentValue]}
       />
       <Sorter
         sortingLevel={sortingLevel2}
@@ -42,6 +56,9 @@ export const SortersWrapper: FC = () => {
         excludedSortingKeys={[sortingLevel1.currentValue]}
       />
 
+      <button type="button" onClick={handleReset}>
+        Сбросить фильтр и сортировку
+      </button>
       <button type="submit">Сортировать</button>
     </form>
   );

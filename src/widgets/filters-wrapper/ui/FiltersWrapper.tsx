@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react';
+import { type Dispatch, type FC, type SetStateAction } from 'react';
 import styles from './styles.module.scss';
 import { TextFilter } from './TextFilter';
 import { RangeFilter } from './RangeFilter';
@@ -6,12 +6,15 @@ import { useSubmitHandler } from '../handlers/useSubmitHandler';
 
 interface FiltersWrapperProps {
   resetCurrentPage: () => void;
+  isResetEnabled: boolean;
+  setIsResetEnabled: Dispatch<SetStateAction<boolean>>;
 }
 
 export const FiltersWrapper: FC<FiltersWrapperProps> = ({
   resetCurrentPage,
+  isResetEnabled,
+  setIsResetEnabled,
 }) => {
-  const [isResetEnabled, setIsResetEnabled] = useState<boolean>(false);
   const turnOffResetEnabling = () => setIsResetEnabled(false);
 
   const handleSubmit = useSubmitHandler({

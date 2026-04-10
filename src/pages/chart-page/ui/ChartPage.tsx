@@ -12,6 +12,8 @@ export const ChartPage: FC = () => {
 
   const resetCurrentPage = () => setCurrentPage(1);
 
+  const [isResetEnabled, setIsResetEnabled] = useState<boolean>(false);
+
   const { albums } = useAlbums();
 
   const currentAlbumsSlice = useAlbumsSlice({
@@ -24,9 +26,13 @@ export const ChartPage: FC = () => {
     <div>
       <h3>Чарт</h3>
 
-      <FiltersWrapper resetCurrentPage={resetCurrentPage} />
+      <FiltersWrapper
+        isResetEnabled={isResetEnabled}
+        setIsResetEnabled={setIsResetEnabled}
+        resetCurrentPage={resetCurrentPage}
+      />
 
-      <SortersWrapper />
+      <SortersWrapper setIsResetEnabled={setIsResetEnabled} />
 
       <Pagination
         totalElements={albums.length}

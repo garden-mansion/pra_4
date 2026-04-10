@@ -10,6 +10,12 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] })
   ],
 
+  server: {
+    host: '0.0.0.0', // Bind to all available network interfaces
+    port: 3000, // Default port, change if necessary
+  },
+
+
   resolve: {
     alias: {
       '@': path.resolve(__dirname, "src")
