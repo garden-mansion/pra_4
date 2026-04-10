@@ -4,11 +4,20 @@ import { TextFilter } from './TextFilter';
 import { RangeFilter } from './RangeFilter';
 import { useSubmitHandler } from '../handlers/useSubmitHandler';
 
-export const FiltersWrapper: FC = () => {
+interface FiltersWrapperProps {
+  resetCurrentPage: () => void;
+}
+
+export const FiltersWrapper: FC<FiltersWrapperProps> = ({
+  resetCurrentPage,
+}) => {
   const [isResetEnabled, setIsResetEnabled] = useState<boolean>(false);
   const turnOffResetEnabling = () => setIsResetEnabled(false);
 
-  const handleSubmit = useSubmitHandler(setIsResetEnabled);
+  const handleSubmit = useSubmitHandler({
+    setIsResetEnabled,
+    resetCurrentPage,
+  });
 
   return (
     <form className={styles.filtersWrapper} onSubmit={handleSubmit}>

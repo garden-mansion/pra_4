@@ -2,9 +2,15 @@ import type { Dispatch, SetStateAction, SubmitEventHandler } from 'react';
 import { useFilterHandler } from './useFilterHandler';
 import { useResetHandler } from './useResetHandler';
 
-export const useSubmitHandler = (
-  setIsResetEnabled: Dispatch<SetStateAction<boolean>>,
-) => {
+interface UseSubmitHandlerParams {
+  setIsResetEnabled: Dispatch<SetStateAction<boolean>>;
+  resetCurrentPage: () => void;
+}
+
+export const useSubmitHandler = ({
+  setIsResetEnabled,
+  resetCurrentPage,
+}: UseSubmitHandlerParams) => {
   const handleReset = useResetHandler();
   const handleFilter = useFilterHandler();
 
@@ -16,6 +22,7 @@ export const useSubmitHandler = (
 
     switch (name) {
       case 'filter': {
+        resetCurrentPage();
         handleFilter(event);
         break;
       }

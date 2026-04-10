@@ -10,6 +10,8 @@ export const ChartPage: FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const elementsPerPage = 10;
 
+  const resetCurrentPage = () => setCurrentPage(1);
+
   const { albums } = useAlbums();
 
   const currentAlbumsSlice = useAlbumsSlice({
@@ -22,7 +24,7 @@ export const ChartPage: FC = () => {
     <div>
       <h3>Чарт</h3>
 
-      <FiltersWrapper />
+      <FiltersWrapper resetCurrentPage={resetCurrentPage} />
 
       <SortersWrapper />
 
