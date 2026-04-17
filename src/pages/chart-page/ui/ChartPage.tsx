@@ -5,6 +5,7 @@ import { useAlbumsSlice } from '../lib/useAlbumsSlice';
 import { FiltersWrapper } from '@/widgets/filters-wrapper';
 import { useAlbums } from '@/features/albums';
 import { SortersWrapper } from '@/widgets/sorters-wrapper';
+import { ChartForm } from '@/widgets/chart-form';
 
 export const ChartPage: FC = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -25,6 +26,8 @@ export const ChartPage: FC = () => {
   return (
     <div>
       <h3>Чарт</h3>
+
+      <ChartForm />
 
       <FiltersWrapper
         isResetEnabled={isResetEnabled}
